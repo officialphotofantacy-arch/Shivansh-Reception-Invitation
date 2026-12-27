@@ -5,10 +5,11 @@
     const toggleFlip = () => card.classList.toggle("is-flipped");
     flipButtons.forEach((id) => document.getElementById(id).addEventListener("click", toggleFlip));
 
+    /*
     document.getElementById("rsvpJumpBtn").addEventListener("click", () => {
       card.classList.add("is-flipped");
       document.querySelector('input[name="guestName"]').focus();
-    });
+    });*/
 
     // Subtle trading-card 3D tilt on pointer devices
     tiltBox.addEventListener("pointermove", (e) => {
