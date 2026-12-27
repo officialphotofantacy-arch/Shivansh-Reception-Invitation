@@ -54,7 +54,6 @@ body {
 .btn.primary { background: var(--gold); color: #1b110d; border-color: var(--gold); font-weight: 600; }
 
 .card-tilt {
-  transform-style: preserve-3d;
   transition: transform 0.25s ease-out;
 }
 
@@ -82,6 +81,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  transition: visibility 0s linear 0.42s, opacity 0.2s ease 0.32s;
 }
 
 .face::before {
@@ -228,31 +228,31 @@ body {
   .card, .card-tilt, .btn { transition: none; }
 }
 
-/* Mobile & Tablet: hide the inactive face once past halfway through the flip */
-.face {
-  transition: visibility 0s linear 0.42s;
-}
-
+/* Mobile & Tablet: hide the inactive face cleanly during/after flip */
 .card:not(.is-flipped) .back,
 .card.is-flipped .front {
   visibility: hidden;
+  opacity: 0;
   pointer-events: none;
 }
 
 .card:not(.is-flipped) .front,
 .card.is-flipped .back {
   visibility: visible;
+  opacity: 1;
   pointer-events: auto;
-  transition: visibility 0s linear 0s;
+  transition: visibility 0s linear 0s, opacity 0.2s ease 0.25s;
 }
 
-/* Desktop side-by-side spread: keep both faces visible and clickable */
+/* Desktop side-by-side spread */
 @media (min-width: 1200px) {
+  .face,
   .card:not(.is-flipped) .back,
   .card.is-flipped .front,
   .card:not(.is-flipped) .front,
   .card.is-flipped .back {
     visibility: visible;
+    opacity: 1;
     pointer-events: auto;
     transition: none;
   }
