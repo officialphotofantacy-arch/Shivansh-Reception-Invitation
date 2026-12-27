@@ -52,6 +52,7 @@
       }
     });
 
+    /*
     // Local RSVP confirmation (connect to Formspree/Apps Script/API for persistence)
     document.getElementById("rsvpForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -60,4 +61,4 @@
       const status = data.get("attendance");
       document.getElementById("rsvpStatus").textContent = `Thank you, ${name} — ${status} recorded.`;
       e.currentTarget.reset();
-    });
+    });*/
