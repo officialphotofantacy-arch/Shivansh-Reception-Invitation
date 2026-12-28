@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivansh &amp; Promita — Wedding Reception Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="stylesheet/index-flip.css" />
+</head>
+
+<body>
+  <main class="scene">
+    <div class="toolbar">
+      <!--<button class="btn primary" id="flipBtn" type="button">Flip to Map &amp; RSVP</button>-->
+      <button class="btn primary" id="flipBtn" type="button">Flip to Map </button>
+      <button class="btn" id="shareBtn" type="button">Copy Invite Link</button>
+    </div>
+
+    <div class="card-tilt" id="tiltBox">
+      <section class="card" id="inviteCard" aria-label="Wedding Reception Invitation Card">
+        <!-- FRONT -->
+        <div class="face front">
+          <div>
+            <p class="eyebrow">Together With Their Families</p>
+            <div class="photo-frame">
+              <img id="couplePhoto" src="images/couple-photo.jpg" alt="Shivansh and Promita wedding portrait" />
+            </div>
+            <h1 class="couple-names">Shivansh <span>&amp;</span> Promita</h1>
+            <div class="details">Invites You To Attend Their Wedding Reception On</div>
+            <div class="details">
+              <p class="date-line" id="eventDateText">Sunday, February 13, 2027 · 06:00 PM Onwards</p>
+              <p class="venue-line">Location : Domjur, Howrah, West Bengal</p>
+            </div>
+            <div class="countdown" aria-live="polite">
+              <div class="unit"><strong id="days">00</strong><small>Days</small></div>
+              <div class="unit"><strong id="hours">00</strong><small>Hours</small></div>
+              <div class="unit"><strong id="minutes">00</strong><small>Mins</small></div>
+              <div class="unit"><strong id="seconds">00</strong><small>Secs</small></div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn primary" id="frontFlipBtn" type="button">Venue &amp; Map</button>
+            <!-- <button class="btn" id="rsvpJumpBtn" type="button">RSVP</button> -->
+          </div>
+        </div>
+
+        <!-- BACK -->
+        <div class="face back">
+          <!-- <p class="eyebrow">Venue Location &amp; RSVP</p> -->
+          <p class="eyebrow">Venue Location</p>
+          <div class="map-box">
+            <iframe title="Domjur Howrah Google Map" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Domjur,+Howrah,+West+Bengal&output=embed">
+            </iframe>
+          </div>
+
+          <!--
+          <form class="rsvp-form" id="rsvpForm">
+            <input type="text" name="guestName" placeholder="Your Full Name" required />
+            <select name="attendance" required>
+              <option value="">Will you attend?</option>
+              <option value="Joyfully Attending">Joyfully Attending</option>
+              <option value="Regretfully Declining">Regretfully Declining</option>
+            </select>
+            <input type="number" name="guests" min="1" max="6" value="2" placeholder="Number of Guests" />
+            <button class="btn primary" type="submit">Send RSVP</button>
+            <p class="status" id="rsvpStatus"></p>
+          </form>
+         -->
+          <div class="card-actions">
+            <button class="btn" id="backFlipBtn" type="button">Back to Card</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="javascript/index-flip.js" defer></script>
+</body>
+
+</html>
