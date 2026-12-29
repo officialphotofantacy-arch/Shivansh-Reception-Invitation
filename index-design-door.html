@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f7f0e6">
+    <title>শিবাংশ ও প্রমিতা | Reception Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f7f0e6;
+            --paper: #fffdf8;
+            --gold: #b48a4b;
+            --gold2: #e8d7b4;
+            --ink: #544438;
+            --muted: #887666
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at top, #fffaf3, #e8dccb);
+            color: var(--ink);
+            font-family: "Noto Serif Bengali", serif
+        }
+
+        img,
+        iframe {
+            max-width: 100%
+        }
+
+        button,
+        a {
+            font: inherit
+        }
+
+        .langbar {
+            position: fixed;
+            z-index: 20;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            gap: 3px;
+            padding: 4px;
+            border: 1px solid #d7c29c;
+            background: #fffaf0eF;
+            border-radius: 30px;
+            box-shadow: 0 4px 16px #44301b16
+        }
+
+        .langbar button {
+            border: 0;
+            border-radius: 20px;
+            padding: 7px 12px;
+            background: transparent;
+            color: #81643a;
+            font: 12px Arial;
+            cursor: pointer
+        }
+
+        .langbar button.active {
+            background: #9d7944;
+            color: white
+        }
+
+        .music-toggle {
+            position: fixed;
+            z-index: 21;
+            left: 14px;
+            top: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #d7c29c;
+            border-radius: 30px;
+            padding: 9px 13px;
+            background: #fffaf0ef;
+            color: #81643a;
+            box-shadow: 0 4px 16px #44301b16;
+            font: 12px Arial, sans-serif;
+            cursor: pointer
+        }
+
+        .music-toggle .music-icon {
+            font-size: 15px;
+            line-height: 1
+        }
+
+        .music-toggle[aria-pressed="true"] {
+            background: #9d7944;
+            color: #fffaf0;
+            border-color: #9d7944
+        }
+
+        .music-toggle:focus-visible {
+            outline: 2px solid #9d7944;
+            outline-offset: 3px
+        }
+
+        @media(max-width:600px) {
+            .music-toggle {
+                top: max(9px, env(safe-area-inset-top));
+                left: max(9px, env(safe-area-inset-left));
+                padding: 8px 10px;
+                font-size: 11px
+            }
+
+            .langbar {
+                top: max(9px, env(safe-area-inset-top));
+                right: max(9px, env(safe-area-inset-right))
+            }
+        }
+
+        .door-screen {
+            min-height: 100svh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: clamp(72px, 9vh, 110px) 18px clamp(30px, 5vh, 60px);
+            overflow: hidden
+        }
+
+        .door-stage {
+            width: min(100%, 720px);
+            text-align: center
+        }
+
+        .overline {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #967443;
+            margin: 0 0 22px
+        }
+
+        .door-frame {
+            width: clamp(300px, min(62vw, 680px), 680px);
+            height: clamp(350px, 70vh, 680px);
+            min-height: 350px;
+            margin-inline: auto;
+            position: relative;
+            perspective: 1400px;
+            filter: drop-shadow(0 22px 26px #5b42282b);
+            background: #9d7847;
+            padding: 9px;
+            border: 2px solid #d9c18f;
+            border-radius: 5px
+        }
+
+        .door-inner {
+            position: absolute;
+            inset: 9px;
+            background: linear-gradient(145deg, #3f2d20, #755333 52%, #3c2a1e);
+            overflow: hidden
+        }
+
+        .door-inner:before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #d9bd82;
+            pointer-events: none
+        }
+
+        .door-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, #f8e8c6 0%, #d1b17a44 42%, transparent 70%);
+            opacity: .65
+        }
+
+        .door-leaf {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            z-index: 3;
+            background: linear-gradient(90deg, #7b5734, #b18a54 12%, #89613b 17%, #b38c58 50%, #815a35 94%, #5b3c26);
+            border: 1px solid #d7bb83;
+            transform-style: preserve-3d;
+            transition: transform 1.9s cubic-bezier(.18, .72, .18, 1);
+            display: grid;
+            place-items: center
+        }
+
+        .door-leaf:before {
+            content: "";
+            position: absolute;
+            inset: 18px 12px;
+            border: 2px solid #d8bd88;
+            box-shadow: inset 0 0 0 5px #8c663d, inset 0 0 0 6px #d8bd88
+        }
+
+        .door-leaf:after {
+            content: "";
+            position: absolute;
+            inset: 42px 30px;
+            border: 1px solid #dfc795
+        }
+
+        .door-left {
+            left: 0;
+            transform-origin: left center
+        }
+
+        .door-right {
+            right: 0;
+            transform-origin: right center
+        }
+
+        .door-center-mark {
+            position: absolute;
+            z-index: 4;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #e3c78e, #96703c 75%);
+            border: 4px double #f3e4bd;
+            display: grid;
+            place-items: center;
+            color: #fff6df;
+            font-size: 21px;
+            line-height: 1.1;
+            box-shadow: 0 5px 15px #2b1a0e77;
+            transition: opacity .35s, transform .5s
+        }
+
+        .door-center-mark small {
+            display: block;
+            font-size: 11px
+        }
+
+        .door-handle {
+            position: absolute;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #f8e9c2, #9c713c);
+            border: 1px solid #f1d9a7;
+            z-index: 5
+        }
+
+        .door-left .door-handle {
+            right: 17px
+        }
+
+        .door-right .door-handle {
+            left: 17px
+        }
+
+        .door-center-mark {
+            appearance: none;
+            cursor: pointer;
+            padding: 0;
+            outline: none;
+            isolation: isolate
+        }
+
+        .door-center-mark:before {
+            content: "";
+            position: absolute;
+            inset: -19px;
+            border-radius: 50%;
+            border: 1px solid #f4dfb2a8;
+            box-shadow: 0 0 13px 3px #f2d99b55, 0 0 28px 8px #e6c98b2b;
+            animation: sealHalo 2.8s ease-in-out infinite;
+            z-index: -1
+        }
+
+        .door-center-mark:after {
+            content: "";
+            position: absolute;
+            inset: -31px;
+            border-radius: 50%;
+            background: repeating-conic-gradient(from 0deg, #f3dfb455 0deg 1deg, transparent 1deg 22.5deg);
+            mask: radial-gradient(circle, transparent 0 69%, #000 71% 74%, transparent 77%);
+            opacity: .58;
+            animation: rayGlow 3.2s ease-in-out infinite;
+            z-index: -2
+        }
+
+        .door-center-mark:hover {
+            box-shadow: 0 0 0 7px #f5e4bd22, 0 5px 22px #2b1a0e77;
+            transform: translate(-50%, -50%) scale(1.04)
+        }
+
+        .door-center-mark:focus-visible {
+            outline: 2px solid #fff0c8;
+            outline-offset: 34px
+        }
+
+        @keyframes sealHalo {
+
+            0%,
+            100% {
+                opacity: .45;
+                transform: scale(.94)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.08)
+            }
+        }
+
+        @keyframes rayGlow {
+
+            0%,
+            100% {
+                opacity: .28;
+                transform: rotate(0deg) scale(.94)
+            }
+
+            50% {
+                opacity: .72;
+                transform: rotate(12deg) scale(1.04)
+            }
+        }
+
+        .door-screen.open .door-center-mark:before,
+        .door-screen.open .door-center-mark:after {
+            animation: none;
+            opacity: 0
+        }
+
+        .door-screen.open .door-left {
+            transform: rotateY(-92deg)
+        }
+
+        .door-screen.open .door-right {
+            transform: rotateY(92deg)
+        }
+
+        .door-screen.open .door-center-mark {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.4)
+        }
+
+        .door-inside {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #fff0ce;
+            padding: 25px
+        }
+
+        .door-inside strong {
+            font-size: clamp(27px, 7vw, 40px);
+            font-weight: 500;
+            line-height: 1.5
+        }
+
+        .door-inside span {
+            display: block;
+            font-size: 12px;
+            margin-top: 12px;
+            letter-spacing: 1px
+        }
+
+        .open-btn {
+            margin-top: 22px;
+            border: 1px solid var(--gold);
+            background: #fffaf1;
+            color: #84663b;
+            padding: 11px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 5px 14px #5d42151c
+        }
+
+        .open-btn:disabled {
+            opacity: .5
+        }
+
+        .name-page {
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 70px 20px 55px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s, transform 1s;
+            pointer-events: none
+        }
+
+        .name-page.visible {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto
+        }
+
+        .name-content {
+            width: min(100%, 680px);
+            padding: clamp(38px, 6vw, 64px) clamp(20px, 5vw, 54px);
+            border: 1px solid var(--gold2);
+            background: #fffdf8e8;
+            box-shadow: 0 18px 55px #5b43251b;
+            position: relative
+        }
+
+        .name-content:before,
+        .name-content:after {
+            content: "✧";
+            position: absolute;
+            color: var(--gold);
+            font-size: 22px;
+            top: 13px
+        }
+
+        .name-content:before {
+            left: 17px
+        }
+
+        .name-content:after {
+            right: 17px
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--gold)
+        }
+
+        .names {
+            font-size: clamp(31px, 8vw, 43px);
+            line-height: 1.6;
+            color: #987342;
+            margin: 20px 0
+        }
+
+        .and {
+            font: 22px "Playfair Display", serif;
+            color: #c4a16b;
+            padding: 0 9px
+        }
+
+        .name-sub {
+            font-size: 14px;
+            line-height: 2;
+            color: var(--muted)
+        }
+
+        .scroll-cue {
+            margin-top: 36px;
+            font-size: 12px;
+            color: #9a7c4e;
+            animation: bob 1.8s infinite
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(7px)
+            }
+        }
+
+        .invitation {
+            width: min(100%, 760px);
+            margin: 0 auto;
+            padding: 0 clamp(12px, 3vw, 28px) 65px;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .9s, transform .9s
+        }
+
+        .invitation.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        .paper {
+            background: var(--paper);
+            padding: 12px;
+            box-shadow: 0 18px 55px #5b43251f;
+            border: 1px solid #e6d6b8
+        }
+
+        .paper-inner {
+            border: 1px solid var(--gold2);
+            padding: clamp(30px, 5vw, 58px) clamp(18px, 5vw, 58px);
+            text-align: center
+        }
+
+        .paper h1 {
+            font-size: clamp(27px, 7vw, 36px);
+            font-weight: 500;
+            line-height: 1.5;
+            color: #8e6b3c;
+            margin: 15px 0 8px
+        }
+
+        .lead {
+            font-size: 14px;
+            line-height: 2.1;
+            color: var(--muted)
+        }
+
+        .photo-frame {
+            width: min(100%, 310px);
+            aspect-ratio: 4/4.5;
+            margin: 24px auto 10px;
+            padding: 7px;
+            border: 1px solid var(--gold2);
+            background: white
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .photo-placeholder {
+            height: 100%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #f3e9d8, #e7d6b9);
+            color: #94794e;
+            font-size: 13px;
+            line-height: 2;
+            padding: 18px
+        }
+
+        .upload label {
+            display: inline-block;
+            margin: 10px 0 20px;
+            background: #f5eddf;
+            border: 1px solid #dfcba6;
+            color: #85683e;
+            padding: 9px 15px;
+            font-size: 11px;
+            cursor: pointer
+        }
+
+        .upload input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0
+        }
+
+        .date-panel {
+            margin: 22px 0;
+            padding: 20px 10px;
+            border-top: 1px solid var(--gold2);
+            border-bottom: 1px solid var(--gold2)
+        }
+
+        .date-panel .date {
+            font-size: 25px;
+            color: #987342;
+            margin: 7px
+        }
+
+        .date-panel p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 4px
+        }
+
+        .detail {
+            font-size: 14px;
+            line-height: 2.1;
+            color: var(--muted)
+        }
+
+        .detail strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 500;
+            color: #80633e
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 22px 0
+        }
+
+        .unit {
+            min-width: 59px;
+            padding: 10px 4px;
+            background: #f8f1e7;
+            border: 1px solid #eadfc9
+        }
+
+        .unit b {
+            display: block;
+            font: 500 21px Arial;
+            color: #987342
+        }
+
+        .unit span {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .map-wrap {
+            margin: 23px 0 0;
+            border: 1px solid var(--gold2);
+            padding: 7px;
+            background: #fff
+        }
+
+        .map-wrap iframe {
+            display: block;
+            width: 100%;
+            height: clamp(230px, 34vw, 360px);
+            border: 0
+        }
+
+        .map-link {
+            display: inline-block;
+            margin: 12px 0 4px;
+            padding: 10px 19px;
+            background: #9d7944;
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 2px
+        }
+
+        .endnote {
+            font-size: 13px;
+            line-height: 2;
+            color: #8a7256;
+            margin-top: 25px
+        }
+
+        /* Responsive layouts: compact phones, tablets and wide desktops */
+        @media(max-width:600px) {
+            .door-screen {
+                padding: 76px 14px 28px
+            }
+
+            .door-stage {
+                width: 100%
+            }
+
+            .overline {
+                font-size: 10px;
+                letter-spacing: 1.4px;
+                margin-bottom: 18px
+            }
+
+            .door-frame {
+                width: min(100%, 430px);
+                height: clamp(340px, 62svh, 500px);
+                min-height: 340px;
+                padding: 7px
+            }
+
+            .door-inner {
+                inset: 7px
+            }
+
+            .door-leaf:before {
+                inset: 15px 8px
+            }
+
+            .door-leaf:after {
+                inset: 38px 20px
+            }
+
+            .door-center-mark {
+                width: 68px;
+                height: 68px
+            }
+
+            .door-center-mark:before {
+                inset: -15px
+            }
+
+            .door-center-mark:after {
+                inset: -25px
+            }
+
+            .name-page {
+                padding: 68px 14px 42px
+            }
+
+            .name-content {
+                width: 100%;
+                padding: 40px 18px
+            }
+
+            .name-sub {
+                font-size: 13px
+            }
+
+            .invitation {
+                width: 100%;
+                padding: 0 10px 45px
+            }
+
+            .paper {
+                padding: 8px
+            }
+
+            .paper-inner {
+                padding: 28px 14px
+            }
+
+            .photo-frame {
+                width: min(100%, 290px)
+            }
+
+            .countdown {
+                gap: 5px
+            }
+
+            .unit {
+                flex: 1;
+                min-width: 0;
+                padding: 9px 2px
+            }
+
+            .unit b {
+                font-size: clamp(17px, 5vw, 21px)
+            }
+
+            .unit span {
+                font-size: 9px
+            }
+
+            .map-wrap iframe {
+                height: 235px
+            }
+
+            .langbar {
+                top: max(9px, env(safe-area-inset-top));
+                right: max(9px, env(safe-area-inset-right))
+            }
+        }
+
+        @media(min-width:601px) and (max-width:1024px) {
+            .door-screen {
+                padding: 78px 28px 42px
+            }
+
+            .door-frame {
+                width: min(68vw, 570px);
+                height: clamp(430px, 68vh, 600px)
+            }
+
+            .name-content {
+                width: min(82vw, 650px)
+            }
+
+            .invitation {
+                width: min(88vw, 720px)
+            }
+
+            .paper-inner {
+                padding: 44px 38px
+            }
+        }
+
+        @media(min-width:1025px) {
+            .door-screen {
+                padding-top: 88px
+            }
+
+            .door-frame {
+                width: min(54vw, 680px);
+                height: min(74vh, 680px)
+            }
+
+            .name-page {
+                padding: 90px 30px 70px
+            }
+
+            .name-content {
+                width: min(62vw, 720px)
+            }
+
+            .invitation {
+                width: min(64vw, 780px)
+            }
+
+            .map-wrap iframe {
+                height: 360px
+            }
+        }
+
+        @media(max-width:380px) {
+            .door-frame {
+                height: 340px;
+                min-height: 340px
+            }
+
+            .paper-inner {
+                padding: 25px 11px
+            }
+
+            .unit {
+                min-width: 0
+            }
+
+            .door-leaf:before {
+                inset: 13px 7px
+            }
+
+            .door-leaf:after {
+                inset: 35px 17px
+            }
+
+            .langbar button {
+                padding: 6px 9px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *:before,
+            *:after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false"
+        aria-label="Play romantic background music"><span class="music-icon" aria-hidden="true">♫</span><span
+            id="musicLabel">মিউজিক চালু করুন</span></button>
+    <div class="langbar" aria-label="Language"><button id="bnBtn" class="active" type="button">বাংলা</button><button
+            id="enBtn" type="button">English</button></div>
+    <section class="door-screen" id="doorScreen">
+        <div class="door-stage">
+            <p class="overline" data-bn="আপনার জন্য একটি বিশেষ নিমন্ত্রণ" data-en="A special invitation for you">আপনার
+                জন্য একটি বিশেষ নিমন্ত্রণ</p>
+            <div class="door-frame">
+                <div class="door-inner">
+                    <div class="door-glow"></div>
+                    <div class="door-inside">
+                        <div><strong>শিবাংশ<br>&amp;<br>প্রমিতা</strong><span data-bn="বধূবরণ"
+                                data-en="Wedding Reception">বধূবরণ</span></div>
+                    </div>
+                </div>
+                <div class="door-leaf door-left"><i class="door-handle"></i></div>
+                <div class="door-leaf door-right"><i class="door-handle"></i></div>
+                <button class="door-center-mark" id="openDoor" type="button"
+                    aria-label="Open invitation">শি&hearts;প্র</button>
+            </div>
+        </div>
+    </section>
+    <section class="name-page" id="namePage">
+        <div class="name-content">
+            <div class="eyebrow" data-bn="সস্নেহ আমন্ত্রণে" data-en="YOU ARE CORDIALLY INVITED">সস্নেহ আমন্ত্রণে</div>
+            <div class="names"><span data-bn="শিবাংশ" data-en="Shivansh">শিবাংশ</span><span
+                    class="and">ও</span><span data-bn="প্রমিতা" data-en="Promita">প্রমিতা</span></div>
+            <p class="name-sub"
+                data-bn="আমাদের বধূবরণ এর আনন্দঘন সন্ধ্যায় আপনাদের সপরিবারে উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।"
+                data-en="We warmly invite you and your family to join us for an evening celebrating our reception.">
+                আমাদের বধূবরণ এর আনন্দঘন সন্ধ্যায় আপনাদের সপরিবারে উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।</p>
+            <div class="scroll-cue" data-bn="নিমন্ত্রণপত্র দেখতে নিচে স্ক্রল করুন ↓"
+                data-en="Scroll down to view the invitation ↓">নিমন্ত্রণপত্র দেখতে নিচে স্ক্রল করুন ↓</div>
+        </div>
+    </section>
+    <section class="invitation" id="invitation">
+        <div class="paper">
+            <div class="paper-inner">
+                <div class="eyebrow">॥ শুভ পরিণয় ॥</div>
+                <h1 data-bn="বধূবরণ" data-en="Wedding Reception">বধূবরণ</h1>
+                <p class="lead"
+                    data-bn="দুই পরিবারের পক্ষ থেকে আপনাদের জানাই আন্তরিক আমন্ত্রণ। আপনাদের উপস্থিতি আমাদের আনন্দকে পূর্ণতা দেবে।"
+                    data-en="With the love of our families, we warmly invite you to celebrate this special occasion with us. Your presence will make our joy complete.">
+                    দুই পরিবারের পক্ষ থেকে আপনাদের জানাই আন্তরিক আমন্ত্রণ। আপনাদের উপস্থিতি আমাদের আনন্দকে পূর্ণতা দেবে।
+                </p>
+                <div class="photo-frame">
+                    <img id="couplePhoto" alt="Shivansh and Promita" src="images/couple-photo.jpg">
+                </div>
+
+                <p class="lead" data-bn="বিবাহের শুভ তারিখ · ১১ই ফেব্রুয়ারি, ২০২৭"
+                    data-en="Wedding date · 11 February 2027">বিবাহের শুভ তারিখ · ১১ই ফেব্রুয়ারি, ২০২৭</p>
+                <div class="date-panel">
+                    <p data-bn="বধূবরণ" data-en="Wedding Reception">বধূবরণ</p>
+                    <div class="date" data-bn="১৩ই ফেব্রুয়ারি, ২০২৭" data-en="13 February 2027">১৩ই ফেব্রুয়ারি, ২০২৭
+                    </div>
+                    <p data-bn="শনিবার" data-en="Saturday">শনিবার</p>
+                    <p data-bn="সময়: সন্ধ্যা ৬:০০টা" data-en="Time: 06:00 PM">সময়: সন্ধ্যা ৬:০০টা</p>
+                </div>
+                <div class="detail"><strong data-bn="অনুষ্ঠানস্থল" data-en="Venue">অনুষ্ঠানস্থল</strong><span
+                        data-bn="ডোমজুড়, হাওড়া, পশ্চিমবঙ্গ" data-en="Domjur, Howrah, West Bengal">ডোমজুড়, হাওড়া,
+                        পশ্চিমবঙ্গ</span></div>
+                <div class="map-wrap"><iframe title="Google Map - Domjur, Howrah" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://maps.google.com/maps?q=Domjur%2C%20Howrah%2C%20West%20Bengal&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+                <a class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&query=Domjur%2C+Howrah%2C+West+Bengal"
+                    target="_blank" rel="noopener" data-bn="গুগল ম্যাপে লোকেশন দেখুন ↗"
+                    data-en="Open location in Google Maps ↗">গুগল ম্যাপে লোকেশন দেখুন ↗</a>
+                <div class="countdown">
+                    <div class="unit"><b id="days">০০</b><span data-bn="দিন" data-en="Days">দিন</span></div>
+                    <div class="unit"><b id="hours">০০</b><span data-bn="ঘণ্টা" data-en="Hours">ঘণ্টা</span></div>
+                    <div class="unit"><b id="minutes">০০</b><span data-bn="মিনিট" data-en="Minutes">মিনিট</span></div>
+                    <div class="unit"><b id="seconds">০০</b><span data-bn="সেকেন্ড" data-en="Seconds">সেকেন্ড</span>
+                    </div>
+                </div>
+                <p class="endnote"
+                    data-bn="আপনাদের ভালোবাসা, উপস্থিতি ও আশীর্বাদেই আমাদের আনন্দ পূর্ণতা পাবে।<br>সস্নেহ আমন্ত্রণে · দুই পরিবার"
+                    data-en="Your love, presence and blessings will make our celebration complete.<br>With warm regards · Both families">
+                    আপনাদের ভালোবাসা, উপস্থিতি ও আশীর্বাদেই আমাদের আনন্দ পূর্ণতা পাবে।<br>সস্নেহ আমন্ত্রণে · দুই পরিবার
+                </p>
+            </div>
+        </div>
+    </section>
+    <script>
+        const doorScreen = document.getElementById('doorScreen'), openDoor = document.getElementById('openDoor'), namePage = document.getElementById('namePage'), invitation = document.getElementById('invitation');
+        openDoor.addEventListener('click', () => { doorScreen.classList.add('open'); openDoor.disabled = true; startMusic(); setTimeout(() => { namePage.classList.add('visible'); namePage.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1250); setTimeout(() => invitation.classList.add('visible'), 1900); });
+
+        // Original soft romantic instrumental, synthesized in-browser (no external audio file).
+        let audioCtx = null, musicOn = false, musicTimer = null, musicStep = 0, masterGain = null;
+        const musicToggle = document.getElementById('musicToggle'), musicLabel = document.getElementById('musicLabel');
+        const chordNotes = [[261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00], [174.61, 220.00, 261.63, 329.63], [196.00, 246.94, 293.66, 392.00]];
+        function playTone(freq, when, duration, volume, type = 'sine') {
+            const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.setValueAtTime(freq, when);
+            gain.gain.setValueAtTime(0.0001, when); gain.gain.exponentialRampToValueAtTime(volume, when + 0.12); gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+            osc.connect(gain); gain.connect(masterGain); osc.start(when); osc.stop(when + duration + 0.04);
+        }
+        function musicBeat() {
+            if (!musicOn || !audioCtx) return; const now = audioCtx.currentTime + 0.04, chord = chordNotes[Math.floor(musicStep / 4) % chordNotes.length], note = chord[musicStep % 4];
+            // Gentle plucked melody with a warm, sustained chord underneath.
+            playTone(note * 2, now, 1.55, 0.035, 'sine'); playTone(note, now, 2.8, 0.018, 'triangle');
+            if (musicStep % 4 === 0) { chord.forEach((f, i) => playTone(f, now, 3.5, 0.009, 'sine')); playTone(chord[0] / 2, now, 3.8, 0.025, 'sine'); }
+            musicStep++;
+        }
+        function updateMusicButton() { musicToggle.setAttribute('aria-pressed', String(musicOn)); musicToggle.querySelector('.music-icon').textContent = musicOn ? '♫' : '♪'; musicLabel.textContent = currentLang === 'bn' ? (musicOn ? 'মিউজিক বন্ধ করুন' : 'মিউজিক চালু করুন') : (musicOn ? 'Pause music' : 'Play music'); musicToggle.setAttribute('aria-label', musicOn ? 'Pause romantic background music' : 'Play romantic background music'); }
+        async function startMusic() { try { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; audioCtx = new AC(); masterGain = audioCtx.createGain(); masterGain.gain.value = 0.62; masterGain.connect(audioCtx.destination); } if (audioCtx.state === 'suspended') await audioCtx.resume(); if (musicOn) return; musicOn = true; musicBeat(); musicTimer = setInterval(musicBeat, 780); updateMusicButton(); } catch (err) { musicOn = false; updateMusicButton(); } }
+        function stopMusic() { musicOn = false; if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } if (masterGain && audioCtx) { const now = audioCtx.currentTime; masterGain.gain.cancelScheduledValues(now); masterGain.gain.setTargetAtTime(0.0001, now, 0.18); setTimeout(() => { if (!musicOn && masterGain) masterGain.gain.setTargetAtTime(0.62, audioCtx.currentTime, 0.01); }, 650); } updateMusicButton(); }
+        musicToggle.addEventListener('click', () => { if (musicOn) stopMusic(); else startMusic(); });
+        let currentLang = 'bn';
+        function setLanguage(lang) { currentLang = lang; document.documentElement.lang = lang; document.querySelectorAll('[data-bn][data-en]').forEach(el => { el.innerHTML = el.dataset[lang] }); document.getElementById('bnBtn').classList.toggle('active', lang === 'bn'); document.getElementById('enBtn').classList.toggle('active', lang === 'en'); updateMusicButton(); }
+        document.getElementById('bnBtn').addEventListener('click', () => setLanguage('bn')); document.getElementById('enBtn').addEventListener('click', () => setLanguage('en'));
+        document.getElementById('photoUpload').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (!f) return; const url = URL.createObjectURL(f), img = document.getElementById('couplePhoto'); img.src = url; img.hidden = false; document.getElementById('photoPlaceholder').hidden = true; });
+        const eventDate = new Date('2027-02-13T18:00:00+05:30'); const bnNum = n => String(n).padStart(2, '0').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+        function tick() { let diff = Math.max(0, eventDate - Date.now()); let vals = [Math.floor(diff / 86400000), Math.floor(diff / 3600000) % 24, Math.floor(diff / 60000) % 60, Math.floor(diff / 1000) % 60];['days', 'hours', 'minutes', 'seconds'].forEach((id, i) => document.getElementById(id).textContent = currentLang === 'bn' ? bnNum(vals[i]) : String(vals[i]).padStart(2, '0')); }
+        tick(); setInterval(tick, 1000);
+    </script>
+</body>
+
+</html>
