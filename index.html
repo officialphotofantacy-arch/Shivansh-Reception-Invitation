@@ -29,7 +29,9 @@
     }
 
     body {
-      background: #e9e0d5;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(183, 126, 73, 0.24), transparent 42%),
+        linear-gradient(135deg, #16090f 0%, #35101d 48%, #1b0a12 100%);
       color: var(--ink);
       font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
@@ -58,8 +60,54 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #f6ede1 0%, #e4d4c3 100%);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(132, 43, 60, 0.30) 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(190, 135, 70, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 12% 18%, rgba(224, 184, 116, 0.16) 0 1px, transparent 3px),
+        radial-gradient(circle at 84% 22%, rgba(224, 184, 116, 0.18) 0 1px, transparent 4px),
+        radial-gradient(circle at 18% 78%, rgba(224, 184, 116, 0.14) 0 1px, transparent 4px),
+        radial-gradient(circle at 88% 82%, rgba(224, 184, 116, 0.16) 0 1px, transparent 3px),
+        linear-gradient(135deg, #160910 0%, #35101e 48%, #1b0a13 100%);
+      isolation: isolate;
       transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    /* Cinematic Bengali reception artwork: antique-gold frame, floral-inspired corner motifs */
+    .envelope-overlay::before {
+      content: "";
+      position: absolute;
+      inset: clamp(12px, 2.8vw, 34px);
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(222, 185, 119, 0.42);
+      outline: 1px solid rgba(222, 185, 119, 0.14);
+      outline-offset: 7px;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(219, 176, 105, 0.34) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 100% 0%, rgba(219, 176, 105, 0.34) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 0% 100%, rgba(219, 176, 105, 0.34) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 100% 100%, rgba(219, 176, 105, 0.34) 0 2px, transparent 3px);
+      box-shadow: inset 0 0 70px rgba(211, 166, 99, 0.055), 0 0 45px rgba(211, 166, 99, 0.045);
+    }
+
+    .envelope-overlay::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .72;
+      background:
+        radial-gradient(ellipse at 8% 8%, transparent 0 42px, rgba(211, 169, 106, .22) 43px 44px, transparent 45px),
+        radial-gradient(ellipse at 92% 8%, transparent 0 42px, rgba(211, 169, 106, .22) 43px 44px, transparent 45px),
+        radial-gradient(ellipse at 8% 92%, transparent 0 42px, rgba(211, 169, 106, .22) 43px 44px, transparent 45px),
+        radial-gradient(ellipse at 92% 92%, transparent 0 42px, rgba(211, 169, 106, .22) 43px 44px, transparent 45px),
+        radial-gradient(ellipse at 50% 0%, rgba(218, 176, 112, .11), transparent 38%);
+      mask-image: linear-gradient(#000, transparent 38%, transparent 62%, #000);
+    }
+
+    .envelope {
+      z-index: 1;
     }
 
     .envelope-overlay.opened {
@@ -115,10 +163,108 @@
     }
 
     .envelope.opening .glow { opacity: 1; }
-    .envelope.opening .flap-top { transform: rotateX(180deg); }
-    .envelope.opening .flap-left { transform: translateX(-35%); opacity: 0; }
-    .envelope.opening .flap-right { transform: translateX(35%); opacity: 0; }
-    .envelope.opening .flap-bottom { transform: translateY(35%); opacity: 0; }
+
+    /* A warm magical light builds around the S&P wax seal before the envelope opens. */
+    .seal-aura {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 50%;
+      width: 190px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(.72);
+      opacity: .58;
+      pointer-events: none;
+      background:
+        radial-gradient(circle, rgba(255,255,235,.98) 0 5%, rgba(255,220,151,.72) 17%, rgba(255,190,100,.25) 42%, transparent 70%);
+      filter: blur(3px);
+      animation: auraBreath 2.8s ease-in-out infinite;
+    }
+
+    .seal-aura::before,
+    .seal-aura::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgba(255, 224, 164, .75);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgba(255, 205, 125, .75), inset 0 0 18px rgba(255, 220, 160, .45);
+    }
+
+    .seal-aura::after {
+      inset: -8%;
+      border-color: rgba(255, 244, 211, .48);
+      filter: blur(5px);
+    }
+
+    .light-burst {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(.1);
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, #fff 0%, #fff5d5 18%, rgba(255,198,112,.7) 42%, transparent 72%);
+    }
+
+    .light-burst::before,
+    .light-burst::after {
+      content: "";
+      position: absolute;
+      inset: -125px -8px;
+      background: linear-gradient(90deg, transparent, rgba(255,245,213,.8), transparent);
+      filter: blur(5px);
+      transform: rotate(45deg);
+    }
+
+    .light-burst::after {
+      transform: rotate(-45deg);
+    }
+
+    .envelope.opening .seal-aura {
+      animation: auraFlash 1.15s ease-out forwards;
+    }
+
+    .envelope.opening .light-burst {
+      animation: sealBurst 1.05s ease-out forwards;
+    }
+
+    .envelope.opening .wax-seal {
+      animation: sealLift .72s cubic-bezier(.2,.8,.2,1) .12s forwards;
+    }
+
+    .envelope.opening .tap-hint {
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    .envelope.opening .flap-top {
+      transform: rotateX(180deg);
+      transition-delay: .48s;
+    }
+
+    .envelope.opening .flap-left {
+      transform: translateX(-35%);
+      opacity: 0;
+      transition-delay: .72s;
+    }
+
+    .envelope.opening .flap-right {
+      transform: translateX(35%);
+      opacity: 0;
+      transition-delay: .72s;
+    }
+
+    .envelope.opening .flap-bottom {
+      transform: translateY(35%);
+      opacity: 0;
+      transition-delay: .82s;
+    }
 
     .wax-seal {
       position: absolute;
@@ -152,7 +298,33 @@
       border: 1.5px solid rgba(246, 226, 181, 0.5);
     }
 
-    .envelope.opening .wax-seal { transform: translate(-50%, -50%) scale(1.15); opacity: 0; }
+    @keyframes auraBreath {
+      0%, 100% { opacity: .42; transform: translate(-50%, -50%) scale(.78); }
+      50% { opacity: .78; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes auraFlash {
+      0% { opacity: .65; transform: translate(-50%, -50%) scale(.75); }
+      28% { opacity: 1; transform: translate(-50%, -50%) scale(1.48); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.25); }
+    }
+
+    @keyframes sealBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.1); }
+      24% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(8); }
+    }
+
+    @keyframes sealLift {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      45% { transform: translate(-50%, -58%) scale(1.22); opacity: 1; }
+      100% { transform: translate(-50%, -72%) scale(.72); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .seal-aura { animation: none; }
+      .flap, .wax-seal, .glow, .envelope-overlay { transition-duration: .01ms !important; }
+    }
 
     .tap-hint {
       position: absolute;
@@ -681,6 +853,156 @@
         margin: 2px 0;
       }
     }
+
+    /* =========================================
+       AUTHENTIC BENGALI RECEPTION BACKDROP
+       Applied to the invitation AFTER the envelope opens.
+    ========================================= */
+    body {
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(196, 147, 82, .22), transparent 34%),
+        linear-gradient(135deg, #17070e 0%, #3a101e 46%, #210912 100%);
+    }
+
+    .page-shell {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(198, 151, 91, .20), transparent 34%),
+        radial-gradient(ellipse at 0% 34%, rgba(130, 35, 53, .34), transparent 32%),
+        radial-gradient(ellipse at 100% 68%, rgba(130, 35, 53, .30), transparent 32%),
+        repeating-linear-gradient(45deg, rgba(226, 190, 126, .025) 0 1px, transparent 1px 16px),
+        linear-gradient(145deg, #260b16 0%, #451323 48%, #250a15 100%);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .42);
+      isolation: isolate;
+    }
+
+    .page-shell::before,
+    .page-shell::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 190px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .58;
+    }
+
+    .page-shell::before {
+      top: 0;
+      background:
+        radial-gradient(ellipse at 5% 0%, transparent 0 42px, rgba(218, 178, 112, .52) 43px 44px, transparent 45px),
+        radial-gradient(ellipse at 15% 0%, transparent 0 58px, rgba(218, 178, 112, .32) 59px 60px, transparent 61px),
+        radial-gradient(ellipse at 50% -28px, transparent 0 88px, rgba(218, 178, 112, .42) 89px 90px, transparent 91px),
+        radial-gradient(ellipse at 85% 0%, transparent 0 58px, rgba(218, 178, 112, .32) 59px 60px, transparent 61px),
+        radial-gradient(ellipse at 95% 0%, transparent 0 42px, rgba(218, 178, 112, .52) 43px 44px, transparent 45px);
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    }
+
+    .page-shell::after {
+      bottom: 0;
+      background:
+        radial-gradient(ellipse at 5% 100%, transparent 0 42px, rgba(218, 178, 112, .40) 43px 44px, transparent 45px),
+        radial-gradient(ellipse at 25% 100%, transparent 0 58px, rgba(218, 178, 112, .24) 59px 60px, transparent 61px),
+        radial-gradient(ellipse at 75% 100%, transparent 0 58px, rgba(218, 178, 112, .24) 59px 60px, transparent 61px),
+        radial-gradient(ellipse at 95% 100%, transparent 0 42px, rgba(218, 178, 112, .40) 43px 44px, transparent 45px);
+      mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+    }
+
+    .page-shell > section,
+    .page-shell > footer {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(199, 153, 91, .18), transparent 48%),
+        transparent !important;
+    }
+
+    .hero-sub,
+    .photo-caption,
+    .scroll-down,
+    .eyebrow,
+    .hero-copy > p:not(.bengali-text) {
+      color: #ead8b8;
+    }
+
+    .hero-names,
+    .script-title {
+      color: #e8c987;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .24);
+    }
+
+    .bengali-text {
+      color: #f0d49a;
+    }
+
+    .hero-date-pill {
+      color: #f2d99f;
+      background: rgba(31, 8, 17, .55);
+      border-color: rgba(226, 190, 126, .72);
+    }
+
+    .scratch-section,
+    .timeline-section {
+      background: transparent !important;
+    }
+
+    .tl-time {
+      color: #f0d49a;
+    }
+
+    .tl-event,
+    .venue-name {
+      color: #f4e6cf;
+    }
+
+    .tl-icon svg {
+      stroke: #e4c27f;
+    }
+
+    .timeline::before {
+      background: linear-gradient(180deg, transparent, #d7b36f 10%, #d7b36f 90%, transparent);
+    }
+
+    .timeline-item::after {
+      background: #a83b4e;
+      border-color: #3b1020;
+    }
+
+    .cd-box {
+      background: rgba(36, 9, 20, .58);
+      border-color: rgba(220, 183, 117, .48);
+      box-shadow: inset 0 0 24px rgba(218, 178, 112, .06);
+    }
+
+    .cd-num {
+      color: #f0d49a;
+    }
+
+    .cd-label,
+    .venue-address {
+      color: #e2cfb2;
+    }
+
+    .location-grid .btn-gold {
+      border-color: #d4ad69;
+    }
+
+    .footer {
+      color: #e8cf9d;
+      border-top: 1px solid rgba(218, 178, 112, .34);
+    }
+
+    @media (max-width: 600px) {
+      .page-shell::before,
+      .page-shell::after {
+        height: 110px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -689,6 +1011,8 @@
   <div class="envelope-overlay" id="envelopeOverlay">
     <div class="envelope" id="envelope" aria-label="Open invitation">
       <div class="glow"></div>
+      <div class="seal-aura" aria-hidden="true"></div>
+      <div class="light-burst" aria-hidden="true"></div>
       <div class="flap flap-bottom"></div>
       <div class="flap flap-left"></div>
       <div class="flap flap-right"></div>
@@ -712,7 +1036,7 @@
             Promita
           </h1>
           <p class="bengali-text" style="font-size:1.15rem; margin-bottom:10px;">প্রীতিভোজ</p>
-          <div class="hero-date-pill">13 February 2027 &bull; Domjur Howrah</div>
+          <div class="hero-date-pill">13 February 2027 &bull; Domjur &bull; Howrah</div>
           <br />
           <a href="#date" class="scroll-down">Scroll down &darr;</a>
         </div>
@@ -771,7 +1095,7 @@
     <section>
       <div class="invite-card">
         <div class="shubho bengali-text">প্রীতিভোজ</div>
-        <p class="eyebrow">You are cordially invited to the<br />Reception Night (Boubhaat) of</p>
+        <p class="parents">Mrs. Shanti Gupta cordially invites <br /> you and your family for the<br />Reception Night (Boubhaat) of</p>
         <h2 class="invite-name">Shivansh</h2>
         <p class="parents">Son of<br />Mr &amp; Mrs Gupta</p>
         <div class="with-text">With</div>
@@ -902,18 +1226,126 @@
     </footer>
   </main>
 
+  <!-- Optional: place your own MP3 in the same folder named "wedding-music.mp3" -->
+  <audio id="bgMusic" loop preload="auto">
+    <!-- <source src="wedding-music.mp3" type="audio/mpeg" /> -->
+  </audio>
+
   <button class="music-btn" id="musicBtn" title="Toggle music" aria-label="Toggle music">❚❚</button>
 
   <script>
-    // 1. Envelope opening animation
+    // 1. Envelope opening animation + start romantic music on user tap
     const envelope = document.getElementById('envelope');
     const overlay = document.getElementById('envelopeOverlay');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    let isPlaying = false;
+    let usingCustomAudio = bgMusic.querySelector('source') !== null;
+
+    // Built-in Web Audio Romantic Piano/Harp Melody (works offline, no MP3 required)
+    let audioCtx = null;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    // Gentle romantic progression in C/F/Am/G (frequencies in Hz)
+    const romanticNotes = [
+      261.63, 329.63, 392.00, 523.25, 392.00, 329.63, // C major
+      220.00, 261.63, 329.63, 440.00, 329.63, 261.63, // A minor
+      174.61, 220.00, 261.63, 349.23, 261.63, 220.00, // F major
+      196.00, 246.94, 293.66, 392.00, 293.66, 246.94  // G major
+    ];
+
+    function playSoftNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+
+      // Warm sine + delicate harmonic shimmer
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      // Soft attack and long romantic decay
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+      gain2.gain.setValueAtTime(0.0001, now);
+      gain2.gain.exponentialRampToValueAtTime(0.018, now + 0.06);
+      gain2.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc2.connect(gain2);
+      gain2.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 2.5);
+      osc2.stop(now + 1.7);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+
+      if (usingCustomAudio) {
+        bgMusic.volume = 0.65;
+        bgMusic.play().catch(() => {});
+      } else {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        playSoftNote(romanticNotes[noteIndex % romanticNotes.length]);
+        noteIndex++;
+        melodyTimer = setInterval(() => {
+          playSoftNote(romanticNotes[noteIndex % romanticNotes.length]);
+          noteIndex++;
+        }, 620);
+      }
+
+      isPlaying = true;
+      musicBtn.textContent = '❚❚';
+      musicBtn.style.animation = 'pulseSeal 2.4s infinite ease-in-out';
+    }
+
+    function stopMusic() {
+      if (!isPlaying) return;
+
+      if (usingCustomAudio) {
+        bgMusic.pause();
+      } else if (melodyTimer) {
+        clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
+
+      isPlaying = false;
+      musicBtn.textContent = '▶';
+      musicBtn.style.animation = 'none';
+    }
 
     envelope.addEventListener('click', () => {
       envelope.classList.add('opening');
+      startMusic();
+      // Let the seal glow and release its light first, then reveal the invitation.
       setTimeout(() => {
         overlay.classList.add('opened');
-      }, 950);
+      }, 1750);
+    });
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
     });
 
     // 2. Responsive Scratch-to-Reveal gold foil canvases
@@ -969,8 +1401,8 @@
       canvas.addEventListener('touchmove', scratch, { passive: false });
     });
 
-    // 3. Live Countdown Timer to Feb 13, 2027 18:00 IST (UTC+5:30)
-    const targetDate = new Date('2027-02-13T18:00:00+05:30').getTime();
+    // 3. Live Countdown Timer to Feb 13, 2027 18:30 IST (UTC+5:30)
+    const targetDate = new Date('2027-02-13T18:30:00+05:30').getTime();
 
     function updateCountdown() {
       const now = Date.now();
@@ -989,14 +1421,6 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
-
-    // 4. Music button toggle
-    const musicBtn = document.getElementById('musicBtn');
-    let playing = true;
-    musicBtn.addEventListener('click', () => {
-      playing = !playing;
-      musicBtn.textContent = playing ? '❚❚' : '▶';
-    });
   </script>
 </body>
 </html>
